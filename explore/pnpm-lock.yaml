@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@antithesishq/bombadil':
+        specifier: 0.8.1
+        version: 0.8.1
+
+packages:
+
+  '@antithesishq/bombadil@0.8.1':
+    resolution: {integrity: sha512-Te7Xa2VfQiZI93yY7trWh76xOzUQZRjOGRGxY38c2lHax0Z0blaf+PQO/0yAEUApv9rGSG0SJKv7rtRxsUVXQg==}
+    hasBin: true
+
+snapshots:
+
+  '@antithesishq/bombadil@0.8.1': {}

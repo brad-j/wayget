@@ -1,0 +1,11 @@
+{
+  "name": "wayget-explore",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "explore": "node run.mjs"
+  },
+  "devDependencies": {
+    "@antithesishq/bombadil": "0.8.1"
+  }
+}

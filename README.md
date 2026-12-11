@@ -84,6 +84,19 @@ Each request sends the last 1,000 bytes of the agent's last reply and nothing el
 
 The defaults point at [OrcaRouter](https://www.orcarouter.ai/models/typesafe/jev-1.13), so an OrcaRouter key works as is. For TypeSafe's own API, set `WAYGET_JEV_URL=https://api.typesafe.ai/v1/systemone` and `WAYGET_JEV_MODEL=jev-latest`.
 
+## Exploration testing
+
+`explore/` runs [Bombadil](https://github.com/antithesishq/bombadil)'s experimental terminal mode against a debug build: random keys, clicks, scrolls and resizes, with properties checked in every state. It needs Node and pnpm.
+
+```sh
+cd explore
+pnpm install
+pnpm explore                             # 2 minutes
+pnpm explore --time-limit 10m            # any bombadil terminal test flags replace the default
+```
+
+Each run makes a temp directory with its own `HOME`, `XDG_*` folders and five fixture sessions (three Claude Code, two pi), and starts wayget under `env -i`, so it never sees your sessions, state, `TMUX` or Jev key. `claude`, `pi`, `tmux`, `osascript` and `xdg-open` are stubs that only log to `calls.log` in that directory, and `WAYGET_RESUME=here`. Quitting or resuming restarts wayget; a nonzero exit ends the run. The properties are in `explore/wayget.bombadil.ts`. A violation is a finding to investigate, so this isn't part of CI.
+
 ## License
 
 MIT
