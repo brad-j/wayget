@@ -9,6 +9,8 @@ readme = "README.md"
 repository = "https://github.com/brad-j/wayget"
 keywords = ["claude", "claude-code", "pi", "tui", "sessions"]
 categories = ["command-line-utilities"]
+# The Bombadil exploration setup is a dev tool, not part of the crate.
+exclude = ["explore/"]
 
 [[bin]]
 name = "wayget"

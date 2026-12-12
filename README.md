@@ -95,7 +95,7 @@ pnpm explore                             # 2 minutes
 pnpm explore --time-limit 10m            # any bombadil terminal test flags replace the default
 ```
 
-Each run makes a temp directory with its own `HOME`, `XDG_*` folders and five fixture sessions (three Claude Code, two pi), and starts wayget under `env -i`, so it never sees your sessions, state, `TMUX` or Jev key. `claude`, `pi`, `tmux`, `osascript` and `xdg-open` are stubs that only log to `calls.log` in that directory, and `WAYGET_RESUME=here`. Quitting or resuming restarts wayget; a nonzero exit ends the run. The properties are in `explore/wayget.bombadil.ts`. A violation is a finding to investigate, so this isn't part of CI.
+Each run makes a temp directory with its own `HOME`, `XDG_*` folders and five fixture sessions (three Claude Code, two pi), and starts wayget under `env -i`, so it never sees your sessions, state, `TMUX` or Jev key. `claude`, `pi`, `tmux`, `osascript` and `xdg-open` are stubs that only log to `calls.log` in that directory, and `WAYGET_RESUME=here`. Quitting or resuming restarts wayget; a nonzero exit ends the run. A passing run deletes the directory; a failing one keeps it and prints the trace path (`WAYGET_EXPLORE_KEEP=1` keeps it either way). The properties are in `explore/wayget.bombadil.ts`. A violation is a finding to investigate, so this isn't part of CI.
 
 ## License
 

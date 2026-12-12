@@ -2,7 +2,7 @@
 // throwaway HOME: fixture sessions, stub claude/pi/tmux/xdg-open, no Jev key.
 // Usage: pnpm explore [extra bombadil flags], e.g. --time-limit 10m
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdirSync, mkdtempSync, utimesSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -127,5 +127,12 @@ const run = spawnSync(
     '--', 'env', '-i', ...envArgs, 'sh', '-c', loop, wayget],
   { cwd: here, stdio: 'inherit' },
 )
-console.log(`trace: ${trace}\nlaunched: ${calls}`)
+// A passing run leaves nothing worth keeping. Keep the sandbox when a property
+// failed, so the trace and the launch log can be inspected.
+if (run.status === 0 && !process.env.WAYGET_EXPLORE_KEEP) {
+  rmSync(root, { recursive: true, force: true })
+  console.log('no violations; sandbox removed (set WAYGET_EXPLORE_KEEP=1 to keep it)')
+} else {
+  console.log(`trace: ${trace}\nlaunched: ${calls}`)
+}
 process.exit(run.status ?? 1)
