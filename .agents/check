@@ -1,0 +1,6 @@
+#!/bin/sh
+# perrin runs this before it lands a branch on main; a nonzero exit
+# means a check failed and the branch is not landed.
+set -eu
+cd "$(dirname "$0")/.."
+cargo test

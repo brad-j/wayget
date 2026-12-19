@@ -1,0 +1,6 @@
+#!/bin/sh
+# perrin runs this when a task starts, to make a fresh clone ready to check
+# in its sandbox. It must be safe to run more than once.
+set -eu
+cd "$(dirname "$0")/.."
+cargo fetch --locked
